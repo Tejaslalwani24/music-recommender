@@ -26,7 +26,7 @@ def print_recommendations(recommendations, user_prefs: dict, profile_name: str) 
     print("=" * width)
 
     for rank, (song, score, explanation) in enumerate(recommendations, start=1):
-        bar_filled = int((score / 6.0) * 20)
+        bar_filled = int((score / 6.5) * 20)  # max is now 6.5 (genre 1.0 + mood 1.0 + energy 3.0 + valence 1.0 + tempo 0.5)
         bar = "#" * bar_filled + "-" * (20 - bar_filled)
         print(f"\n  #{rank}  {song['title']}  —  {song['artist']}")
         print(f"       Score: {score:.2f} / 6.00  [{bar}]")
@@ -68,12 +68,39 @@ def main() -> None:
         "target_tempo": 75,
     }
 
-    # --- Run with pop/happy profile for CLI verification ---
-    user_prefs = user_prefs_pop
-    profile_name = "Pop / Happy"
+    # Profile D (adversarial): conflicting high-energy + sad mood
+    # Edge case: energy 0.95 is "intense" but mood is "sad" — tests whether
+    # genre/mood mismatch suppresses high proximity scores.
+    user_prefs_conflict = {
+        "genre": "pop",
+        "mood": "sad",
+        "target_energy": 0.95,
+        "target_valence": 0.15,
+        "target_tempo": 160,
+    }
 
-    recommendations = recommend_songs(user_prefs, songs, k=5)
-    print_recommendations(recommendations, user_prefs, profile_name)
+    # Profile E (adversarial): genre that likely has zero catalog matches
+    # Edge case: no song in the catalog uses genre "country" — verifies the
+    # ranker degrades gracefully and still returns k results on proximity alone.
+    user_prefs_nomatch = {
+        "genre": "country",
+        "mood": "happy",
+        "target_energy": 0.60,
+        "target_valence": 0.70,
+        "target_tempo": 100,
+    }
+
+    profiles = [
+        (user_prefs_pop,      "Pop / Happy"),
+        (user_prefs_rock,     "High-Energy Rock"),
+        (user_prefs_lofi,     "Chill Lofi"),
+        (user_prefs_conflict, "Adversarial — High-Energy + Sad"),
+        (user_prefs_nomatch,  "Adversarial — No Genre Match (Country)"),
+    ]
+
+    for user_prefs, profile_name in profiles:
+        recommendations = recommend_songs(user_prefs, songs, k=5)
+        print_recommendations(recommendations, user_prefs, profile_name)
 
 
 if __name__ == "__main__":

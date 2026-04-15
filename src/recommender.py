@@ -92,10 +92,10 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
     score = 0.0
     reasons = []
 
-    # --- Genre: +2.0 for exact match ---
+    # --- Genre: +1.0 for exact match (EXPERIMENT: halved from 2.0) ---
     if song.get("genre") == user_prefs.get("genre"):
-        score += 2.0
-        reasons.append(f"genre match '{song['genre']}' (+2.0)")
+        score += 1.0
+        reasons.append(f"genre match '{song['genre']}' (+1.0)")
     else:
         reasons.append(f"genre mismatch: '{song.get('genre')}' vs '{user_prefs.get('genre')}' (+0.0)")
 
@@ -106,12 +106,12 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
     else:
         reasons.append(f"mood mismatch: '{song.get('mood')}' vs '{user_prefs.get('mood')}' (+0.0)")
 
-    # --- Energy proximity: up to +1.5 ---
+    # --- Energy proximity: up to +3.0 (EXPERIMENT: doubled from 1.5) ---
     if "target_energy" in user_prefs:
         energy_sim = 1.0 - abs(float(song["energy"]) - float(user_prefs["target_energy"]))
-        energy_points = round(1.5 * energy_sim, 2)
+        energy_points = round(3.0 * energy_sim, 2)
         score += energy_points
-        reasons.append(f"energy {song['energy']} vs target {user_prefs['target_energy']} (+{energy_points}/1.50)")
+        reasons.append(f"energy {song['energy']} vs target {user_prefs['target_energy']} (+{energy_points}/3.00)")
 
     # --- Valence proximity: up to +1.0 ---
     if "target_valence" in user_prefs:

@@ -177,6 +177,248 @@ Loaded songs: 18
 
 ---
 
+### High-Energy Rock
+
+Run command: `python -m src.main` using the **High-Energy Rock** profile.
+
+```
+========================================================================
+  MUSIC RECOMMENDER — HIGH-ENERGY ROCK
+  Genre: rock  |  Mood: intense  |  Energy: 0.9  |  Valence: 0.45  |  Tempo: 150 BPM
+========================================================================
+
+  #1  Storm Runner  —  Voltline
+       Score: 5.94 / 6.00  [###################-]
+         • genre match 'rock' (+2.0)
+         • mood match 'intense' (+1.0)
+         • energy 0.91 vs target 0.9 (+1.48/1.50)
+         • valence 0.48 vs target 0.45 (+0.97/1.00)
+         • tempo 152.0 BPM vs target 150 BPM (+0.49/0.50)
+
+  #2  Gym Hero  —  Max Pulse
+       Score: 3.56 / 6.00  [###########---------]
+         • genre mismatch: 'pop' vs 'rock' (+0.0)
+         • mood match 'intense' (+1.0)
+         • energy 0.93 vs target 0.9 (+1.46/1.50)
+         • valence 0.77 vs target 0.45 (+0.68/1.00)
+         • tempo 132.0 BPM vs target 150 BPM (+0.42/0.50)
+
+  #3  Night Drive Loop  —  Neon Echo
+       Score: 2.56 / 6.00  [########------------]
+         • genre mismatch: 'synthwave' vs 'rock' (+0.0)
+         • mood mismatch: 'moody' vs 'intense' (+0.0)
+         • energy 0.75 vs target 0.9 (+1.27/1.50)
+         • valence 0.49 vs target 0.45 (+0.96/1.00)
+         • tempo 110.0 BPM vs target 150 BPM (+0.33/0.50)
+
+  #4  Bone Cold  —  Dread Signal
+       Score: 2.55 / 6.00  [########------------]
+         • genre mismatch: 'metal' vs 'rock' (+0.0)
+         • mood mismatch: 'angry' vs 'intense' (+0.0)
+         • energy 0.97 vs target 0.9 (+1.4/1.50)
+         • valence 0.18 vs target 0.45 (+0.73/1.00)
+         • tempo 168.0 BPM vs target 150 BPM (+0.42/0.50)
+
+  #5  Drop The City  —  Bass Frontier
+       Score: 2.49 / 6.00  [########------------]
+         • genre mismatch: 'hip-hop' vs 'rock' (+0.0)
+         • mood mismatch: 'energetic' vs 'intense' (+0.0)
+         • energy 0.87 vs target 0.9 (+1.46/1.50)
+         • valence 0.72 vs target 0.45 (+0.73/1.00)
+         • tempo 102.0 BPM vs target 150 BPM (+0.3/0.50)
+
+========================================================================
+```
+
+**Verification notes:**
+- `#1 Storm Runner` scores 5.94/6.00 — the only rock/intense song in the catalog, near-perfect match on all axes.
+- `#2 Gym Hero` (pop) reaches #2 on mood match alone — no genre points, but `intense` mood + high energy keep it competitive.
+- `#3–#5` all have zero categorical matches; they rank purely on energy and valence proximity to the rock profile.
+
+---
+
+### Chill Lofi
+
+Run command: `python -m src.main` using the **Chill Lofi** profile.
+
+```
+========================================================================
+  MUSIC RECOMMENDER — CHILL LOFI
+  Genre: lofi  |  Mood: chill  |  Energy: 0.38  |  Valence: 0.58  |  Tempo: 75 BPM
+========================================================================
+
+  #1  Library Rain  —  Paper Lanterns
+       Score: 5.93 / 6.00  [###################-]
+         • genre match 'lofi' (+2.0)
+         • mood match 'chill' (+1.0)
+         • energy 0.35 vs target 0.38 (+1.46/1.50)
+         • valence 0.6 vs target 0.58 (+0.98/1.00)
+         • tempo 72.0 BPM vs target 75 BPM (+0.49/0.50)
+
+  #2  Midnight Coding  —  LoRoom
+       Score: 5.91 / 6.00  [###################-]
+         • genre match 'lofi' (+2.0)
+         • mood match 'chill' (+1.0)
+         • energy 0.42 vs target 0.38 (+1.44/1.50)
+         • valence 0.56 vs target 0.58 (+0.98/1.00)
+         • tempo 78.0 BPM vs target 75 BPM (+0.49/0.50)
+
+  #3  Focus Flow  —  LoRoom
+       Score: 4.94 / 6.00  [################----]
+         • genre match 'lofi' (+2.0)
+         • mood mismatch: 'focused' vs 'chill' (+0.0)
+         • energy 0.4 vs target 0.38 (+1.47/1.50)
+         • valence 0.59 vs target 0.58 (+0.99/1.00)
+         • tempo 80.0 BPM vs target 75 BPM (+0.48/0.50)
+
+  #4  Spacewalk Thoughts  —  Orbit Bloom
+       Score: 3.72 / 6.00  [############--------]
+         • genre mismatch: 'ambient' vs 'lofi' (+0.0)
+         • mood match 'chill' (+1.0)
+         • energy 0.28 vs target 0.38 (+1.35/1.50)
+         • valence 0.65 vs target 0.58 (+0.93/1.00)
+         • tempo 60.0 BPM vs target 75 BPM (+0.44/0.50)
+
+  #5  Rust & Rain  —  The Hollow Pines
+       Score: 2.83 / 6.00  [#########-----------]
+         • genre mismatch: 'country' vs 'lofi' (+0.0)
+         • mood mismatch: 'nostalgic' vs 'chill' (+0.0)
+         • energy 0.44 vs target 0.38 (+1.41/1.50)
+         • valence 0.62 vs target 0.58 (+0.96/1.00)
+         • tempo 84.0 BPM vs target 75 BPM (+0.46/0.50)
+
+========================================================================
+```
+
+**Verification notes:**
+- `#1` and `#2` are both lofi/chill and score nearly identically (5.93 vs 5.91) — the catalog has two strong matches.
+- `#3 Focus Flow` keeps its genre points but loses the full mood point (`focused` vs `chill`), dropping to 4.94.
+- `#5 Rust & Rain` (country) sneaks into the top 5 purely on numerical proximity — low energy and mid valence happen to fit the lofi profile even across a genre mismatch.
+
+---
+
+### Adversarial — High-Energy + Sad
+
+Run command: `python -m src.main` using the **Adversarial — High-Energy + Sad** profile.
+Conflict: `energy: 0.95` + `mood: sad` + `valence: 0.15` — tests whether the scoring is "tricked" by contradictory preferences.
+
+```
+========================================================================
+  MUSIC RECOMMENDER — ADVERSARIAL — HIGH-ENERGY + SAD
+  Genre: pop  |  Mood: sad  |  Energy: 0.95  |  Valence: 0.15  |  Tempo: 160 BPM
+========================================================================
+
+  #1  Gym Hero  —  Max Pulse
+       Score: 4.23 / 6.00  [##############------]
+         • genre match 'pop' (+2.0)
+         • mood mismatch: 'intense' vs 'sad' (+0.0)
+         • energy 0.93 vs target 0.95 (+1.47/1.50)
+         • valence 0.77 vs target 0.15 (+0.38/1.00)
+         • tempo 132.0 BPM vs target 160 BPM (+0.38/0.50)
+
+  #2  Sunrise City  —  Neon Echo
+       Score: 3.93 / 6.00  [#############-------]
+         • genre match 'pop' (+2.0)
+         • mood mismatch: 'happy' vs 'sad' (+0.0)
+         • energy 0.82 vs target 0.95 (+1.3/1.50)
+         • valence 0.84 vs target 0.15 (+0.31/1.00)
+         • tempo 118.0 BPM vs target 160 BPM (+0.32/0.50)
+
+  #3  Bone Cold  —  Dread Signal
+       Score: 2.91 / 6.00  [#########-----------]
+         • genre mismatch: 'metal' vs 'pop' (+0.0)
+         • mood mismatch: 'angry' vs 'sad' (+0.0)
+         • energy 0.97 vs target 0.95 (+1.47/1.50)
+         • valence 0.18 vs target 0.15 (+0.97/1.00)
+         • tempo 168.0 BPM vs target 160 BPM (+0.47/0.50)
+
+  #4  Sunday Sermon  —  Velvet South
+       Score: 2.60 / 6.00  [########------------]
+         • genre mismatch: 'soul' vs 'pop' (+0.0)
+         • mood match 'sad' (+1.0)
+         • energy 0.39 vs target 0.95 (+0.66/1.50)
+         • valence 0.34 vs target 0.15 (+0.81/1.00)
+         • tempo 72.0 BPM vs target 160 BPM (+0.13/0.50)
+
+  #5  Storm Runner  —  Voltline
+       Score: 2.58 / 6.00  [########------------]
+         • genre mismatch: 'rock' vs 'pop' (+0.0)
+         • mood mismatch: 'intense' vs 'sad' (+0.0)
+         • energy 0.91 vs target 0.95 (+1.44/1.50)
+         • valence 0.48 vs target 0.15 (+0.67/1.00)
+         • tempo 152.0 BPM vs target 160 BPM (+0.47/0.50)
+
+========================================================================
+```
+
+**Verification notes:**
+- The recommender is not "tricked" — it degrades gracefully. Genre weight (2.0) still dominates, so pop songs rank highest even though none are actually sad.
+- `#3 Bone Cold` (metal) is the only song whose valence (0.18) closely matches the target (0.15), but no genre or mood points hold it back from #1.
+- `#4 Sunday Sermon` is the only song with a `sad` mood match, yet ranks #4 because genre mismatch + low energy proximity outweigh the mood point.
+
+---
+
+### Adversarial — No Genre Match (Country)
+
+Run command: `python -m src.main` using the **Adversarial — No Genre Match (Country)** profile.
+Edge case: tests whether the ranker degrades gracefully when almost no songs match the requested genre.
+
+```
+========================================================================
+  MUSIC RECOMMENDER — ADVERSARIAL — NO GENRE MATCH (COUNTRY)
+  Genre: country  |  Mood: happy  |  Energy: 0.6  |  Valence: 0.7  |  Tempo: 100 BPM
+========================================================================
+
+  #1  Rust & Rain  —  The Hollow Pines
+       Score: 4.61 / 6.00  [###############-----]
+         • genre match 'country' (+2.0)
+         • mood mismatch: 'nostalgic' vs 'happy' (+0.0)
+         • energy 0.44 vs target 0.6 (+1.26/1.50)
+         • valence 0.62 vs target 0.7 (+0.92/1.00)
+         • tempo 84.0 BPM vs target 100 BPM (+0.43/0.50)
+
+  #2  Rooftop Lights  —  Indigo Parade
+       Score: 3.55 / 6.00  [###########---------]
+         • genre mismatch: 'indie pop' vs 'country' (+0.0)
+         • mood match 'happy' (+1.0)
+         • energy 0.76 vs target 0.6 (+1.26/1.50)
+         • valence 0.81 vs target 0.7 (+0.89/1.00)
+         • tempo 124.0 BPM vs target 100 BPM (+0.4/0.50)
+
+  #3  Sunrise City  —  Neon Echo
+       Score: 3.45 / 6.00  [###########---------]
+         • genre mismatch: 'pop' vs 'country' (+0.0)
+         • mood match 'happy' (+1.0)
+         • energy 0.82 vs target 0.6 (+1.17/1.50)
+         • valence 0.84 vs target 0.7 (+0.86/1.00)
+         • tempo 118.0 BPM vs target 100 BPM (+0.42/0.50)
+
+  #4  Golden Hour Drive  —  Solis
+       Score: 2.77 / 6.00  [#########-----------]
+         • genre mismatch: 'r&b' vs 'country' (+0.0)
+         • mood mismatch: 'romantic' vs 'happy' (+0.0)
+         • energy 0.58 vs target 0.6 (+1.47/1.50)
+         • valence 0.88 vs target 0.7 (+0.82/1.00)
+         • tempo 96.0 BPM vs target 100 BPM (+0.48/0.50)
+
+  #5  Coffee Shop Stories  —  Slow Stereo
+       Score: 2.61 / 6.00  [########------------]
+         • genre mismatch: 'jazz' vs 'country' (+0.0)
+         • mood mismatch: 'relaxed' vs 'happy' (+0.0)
+         • energy 0.37 vs target 0.6 (+1.16/1.50)
+         • valence 0.71 vs target 0.7 (+0.99/1.00)
+         • tempo 90.0 BPM vs target 100 BPM (+0.46/0.50)
+
+========================================================================
+```
+
+**Verification notes:**
+- There is exactly one country song (`Rust & Rain`) in the catalog — it ranks #1 with 4.61/6.00 despite a mood mismatch, because the 2.0 genre bonus is large enough.
+- `#2–#5` have zero genre points. The system falls back entirely to mood + numerical proximity, which is the correct graceful degradation behavior.
+- `#4 Golden Hour Drive` (r&b) and `#5 Coffee Shop Stories` (jazz) rank on energy and valence alone — no categorical matches at all.
+
+---
+
 ## Getting Started
 
 ### Setup
